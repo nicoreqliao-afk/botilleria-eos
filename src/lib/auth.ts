@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
+import { env } from "cloudflare:workers";
 
 const COOKIE_NAME = "eos_session";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 días
@@ -13,7 +14,7 @@ const FORBIDDEN_SECRETS = new Set([
 ]);
 
 function getSecret(): Uint8Array {
-  const secret = process.env.SESSION_SECRET;
+  const secret = env.SESSION_SECRET;
   if (!secret || secret.length < 32) {
     throw new Error(
       "SESSION_SECRET debe tener al menos 32 caracteres. Configúralo en .env.",
@@ -74,7 +75,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function checkPassword(input: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD ?? "";
+  const expected = env.ADMIN_PASSWORD ?? "";
   if (expected.length === 0) return false;
   return safeEqual(input, expected);
 }

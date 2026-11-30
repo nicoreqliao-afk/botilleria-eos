@@ -1,5 +1,9 @@
 # dependencies
 /node_modules
+/src/generated/prisma/
+.dev.vars*
+/.wrangler/
+/*-check.log
 /.pnp
 .pnp.js
 
@@ -40,3 +44,6 @@ yarn-error.log*
 # temporary scripts / references
 /scripts/tmp-*
 /tmp-ref/
+/dist/
+.vinext/
+.wrangler/

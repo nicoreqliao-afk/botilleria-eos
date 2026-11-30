@@ -7,10 +7,10 @@ import {
 } from "../src/lib/business";
 
 // day: 0=domingo ... 6=sábado. minutes = horas*60 + min.
-test("lunes al mediodía: abierto, cierra 00:00", () => {
+test("lunes al mediodía: abierto, cierra 01:00", () => {
   const s = computeOpenState(1, 12 * 60); // 12:00
   assert.equal(s.open, true);
-  assert.match(s.detail, /Cierra a las 00:00/);
+  assert.match(s.detail, /Cierra a las 01:00/);
 });
 
 test("lunes 13:00: abierto", () => {
@@ -31,39 +31,38 @@ test("lunes 23:59: abierto", () => {
   assert.equal(computeOpenState(1, 23 * 60 + 59).open, true);
 });
 
-test("sábado 01:00: abierto por arrastre del viernes (cierra 02:00)", () => {
+test("sábado 01:00: abierto por arrastre del viernes (cierra 03:00)", () => {
   const s = computeOpenState(6, 60);
   assert.equal(s.open, true);
-  assert.match(s.detail, /Cierra a las 02:00/);
+  assert.match(s.detail, /Cierra a las 03:00/);
 });
 
-test("sábado 01:59: abierto (borde antes del cierre 02:00)", () => {
-  assert.equal(computeOpenState(6, 119).open, true);
+test("sábado 02:59: abierto (borde antes del cierre 03:00)", () => {
+  assert.equal(computeOpenState(6, 179).open, true);
 });
 
-test("sábado 02:00: cerrado (al cierre ya no es madrugada activa)", () => {
-  // prevClose viernes = 120; minutes 120 NO es < 120 → y aún no abre (12:00).
-  assert.equal(computeOpenState(6, 120).open, false);
+test("sábado 03:00: cerrado (al cierre ya no es madrugada activa)", () => {
+  assert.equal(computeOpenState(6, 180).open, false);
 });
 
-test("domingo 02:30: cerrado (sábado cerró 02:00)", () => {
-  const s = computeOpenState(0, 150);
+test("domingo 03:00: cerrado (sábado cerró 03:00)", () => {
+  const s = computeOpenState(0, 180);
   assert.equal(s.open, false);
   assert.match(s.detail, /Abre hoy a las 12:00/);
 });
 
-test("miércoles 00:15: cerrado (martes cierra 00:00)", () => {
-  assert.equal(computeOpenState(3, 15).open, false);
+test("miércoles 00:15: abierto (martes cierra 01:00)", () => {
+  assert.equal(computeOpenState(3, 15).open, true);
 });
 
-test("jueves 00:15: abierto (miércoles cierra 00:30)", () => {
+test("jueves 00:15: abierto (miércoles cierra 01:00)", () => {
   const s = computeOpenState(4, 15);
   assert.equal(s.open, true);
-  assert.match(s.detail, /Cierra a las 00:30/);
+  assert.match(s.detail, /Cierra a las 01:00/);
 });
 
-test("jueves 00:30: cerrado (borde justo al cierre 00:30)", () => {
-  assert.equal(computeOpenState(4, 30).open, false);
+test("jueves 01:00: cerrado (borde justo al cierre 01:00)", () => {
+  assert.equal(computeOpenState(4, 60).open, false);
 });
 
 test("cada día de la semana está cubierto en weeklyHours", () => {

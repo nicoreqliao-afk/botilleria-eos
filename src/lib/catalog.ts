@@ -1,7 +1,7 @@
 import "server-only";
 import { prisma } from "@/lib/db";
 import type { CategoryDTO, ProductDTO } from "./types";
-import type { Category, Product } from "@prisma/client";
+import type { Category, Product } from "@/generated/prisma/client";
 
 function toDTO(p: Product, c?: Pick<Category, "name" | "slug">): ProductDTO {
   return {
