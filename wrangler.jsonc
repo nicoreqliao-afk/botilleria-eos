@@ -6,6 +6,10 @@
   "d1_databases": [{"binding":"DB","database_name":"botilleria-eos","database_id":"97261964-e90c-4070-a47e-7e65548a486f"}],
   "kv_namespaces": [{"binding":"UPLOADS","id":"316661fa6f784205ae2a2d446722c0cc"}],
   "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {"pattern":"botilleriaeos.cl","custom_domain":true}
+  ],
   "compatibility_date": "2026-11-30",
   "main": "vinext/server/fetch-handler",
   "assets": {
